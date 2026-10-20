@@ -1,0 +1,16 @@
+{
+  "name": "minha-vacina",
+  "description": "Aplicativo de controle e acompanhamento da caderneta de vacinação infantil",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "biome check .",
+    "check:fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15"
+  }
+}
