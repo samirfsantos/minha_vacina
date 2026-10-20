@@ -1,0 +1,27 @@
+# dependências e builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Expo
+.expo/
+web-build/
+
+# segredos: NUNCA versionar
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+
+# sistema e IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
