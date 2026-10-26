@@ -11,7 +11,18 @@ Projeto Integrador — Sistemas de Informação — Unifacisa 2026.2
 - Formatação e lint: Biome
 - Monorepo: pnpm workspaces
 
-Estado atual: ambiente e banco configurados. A API e o app ainda não foram criados.
+Estado atual: ambiente, banco e esqueleto da API configurados. O app ainda não foi criado.
+
+## Estrutura
+
+```
+minha_vacina/
+├─ apps/
+│  └─ api/          API Fastify (TypeScript)
+├─ docs/            documentação e modelo do banco
+├─ compose.yaml     banco PostgreSQL (Docker)
+└─ package.json     scripts do monorepo
+```
 
 ## Como rodar
 
@@ -26,7 +37,6 @@ winget install Git.Git
 winget install OpenJS.NodeJS.LTS
 winget install Docker.DockerDesktop
 winget install Microsoft.VisualStudioCode
-VAI SER NECESSÁRIO REINICIAR O PC PARA FUNCIONAR BACANA O DOCKER
 ```
 
 Feche e reabra o terminal e instale o pnpm:
@@ -109,12 +119,28 @@ code .
 Instale a extensão Biome quando o VS Code sugerir.
 A formatação ao salvar já vem configurada pelo projeto.
 
+### 8. Rodar a API
+
+```powershell
+pnpm dev:api
+```
+
+Abra http://localhost:3333/health no navegador. Deve aparecer `{"status":"ok"}`.
+
+Na primeira execução, o Firewall do Windows pergunta se permite o acesso:
+autorize apenas em redes privadas. Isso é necessário para o celular acessar
+a API mais adiante.
+
+O servidor reinicia sozinho ao salvar um arquivo. Para parar: `Ctrl+C`.
+
 ## Comandos do dia a dia
 
 - `git pull` — baixa as alterações do grupo (rode antes de começar)
 - `pnpm install` — atualiza as dependências após um pull
 - `pnpm check` — verifica o código (rode antes de cada commit)
 - `pnpm check:fix` — corrige a formatação automaticamente
+- `pnpm dev:api` — roda a API em modo de desenvolvimento
+- `pnpm --filter @minha-vacina/api typecheck` — verifica os tipos da API
 - `docker compose up -d` — liga o banco
 - `docker compose stop` — desliga o banco (mantém os dados)
 - `docker compose down -v` — APAGA o banco inteiro
@@ -133,7 +159,10 @@ A formatação ao salvar já vem configurada pelo projeto.
 - **"running scripts is disabled":** rode
   `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 - **Erro de conexão do Docker:** abra o Docker Desktop e aguarde iniciar.
-- **"no configuration file provided":** você não está na pasta do projeto.
+- **"no configuration file provided" ou "No projects matched the filters":**
+  o terminal não está na pasta do projeto. Use o terminal do VS Code.
+- **Biome acusa erro de formatação com `␍`:** o arquivo foi salvo com final de
+  linha do Windows. Rode `pnpm check:fix`.
 - **"password authentication failed":** a senha do `.env` mudou depois de o banco
   ser criado. Rode `docker compose down -v` e `docker compose up -d`
   (isso apaga os dados locais).
