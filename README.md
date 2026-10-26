@@ -145,6 +145,13 @@ O servidor reinicia sozinho ao salvar um arquivo. Para parar: `Ctrl+C`.
 - `docker compose stop` — desliga o banco (mantém os dados)
 - `docker compose down -v` — APAGA o banco inteiro
 
+## COmandos de checagem
+
+- pnpm check:fix
+- pnpm --filter @minha-vacina/api typecheck
+- pnpm check
+- git status
+
 ## Padrão de commits
 
 `tipo(escopo): descrição`
