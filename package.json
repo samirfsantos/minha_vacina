@@ -8,7 +8,8 @@
   },
   "scripts": {
     "check": "biome check .",
-    "check:fix": "biome check --write ."
+    "check:fix": "biome check --write .",
+    "dev:api": "pnpm --filter @minha-vacina/api dev"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"
