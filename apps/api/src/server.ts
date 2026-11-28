@@ -1,13 +1,11 @@
-import Fastify from 'fastify'
+import { criarApp } from './app'
+import { env } from './env'
 
-const app = Fastify({ logger: true })
-
-app.get('/health', async () => {
-  return { status: 'ok' }
-})
+const app = criarApp()
 
 try {
-  await app.listen({ port: 3333, host: '0.0.0.0' })
+  // 0.0.0.0: aceita conexões da rede local (necessário para o celular com Expo Go)
+  await app.listen({ port: env.API_PORT, host: '0.0.0.0' })
 } catch (err) {
   app.log.error(err)
   process.exit(1)

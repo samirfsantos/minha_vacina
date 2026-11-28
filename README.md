@@ -11,15 +11,22 @@ Projeto Integrador — Sistemas de Informação — Unifacisa 2026.2
 - Formatação e lint: Biome
 - Monorepo: pnpm workspaces
 
-Estado atual: ambiente, banco e esqueleto da API configurados. O app ainda não foi criado.
+Estado atual: banco com o calendário vacinal carregado e API com cadastro e login.
+O app ainda não foi criado.
 
 ## Estrutura
 
 ```
 minha_vacina/
 ├─ apps/
-│  └─ api/          API Fastify (TypeScript)
-├─ docs/            documentação e modelo do banco
+│  └─ api/
+│     ├─ drizzle/        migrations geradas (não editar à mão)
+│     └─ src/
+│        ├─ db/          conexão, schema das tabelas e seed
+│        ├─ modules/     um módulo por assunto (rotas, schemas, serviço)
+│        ├─ plugins/     autenticação
+│        ├─ app.ts       monta a aplicação
+│        └─ server.ts    inicia o servidor
 ├─ compose.yaml     banco PostgreSQL (Docker)
 └─ package.json     scripts do monorepo
 ```
@@ -93,8 +100,15 @@ Copy-Item .env.example .env
 code .env
 ```
 
-Troque `troque_esta_senha` por uma senha sua e salve. Faça isso antes do passo 6:
-o banco só lê a senha na primeira vez que é criado.
+Troque `troque_esta_senha` por uma senha sua (só letras e números) nos dois
+lugares em que aparece. Faça isso antes do passo 6: o banco só lê a senha na
+primeira vez que é criado.
+
+Gere um segredo para o `JWT_SECRET` e cole no lugar do texto de exemplo:
+
+```powershell
+node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+```
 
 ### 6. Subir o banco
 
@@ -106,6 +120,15 @@ docker compose ps
 ```
 
 O status deve aparecer como `(healthy)`.
+
+Crie as tabelas e carregue o calendário vacinal:
+
+```powershell
+pnpm db:migrate
+pnpm db:seed
+```
+
+O seed deve terminar com `13 vacinas e 25 doses`.
 
 Para conectar pelo pgAdmin ou DBeaver: host `localhost`, porta `5433`,
 usuário, senha e banco conforme o seu `.env`.
@@ -133,6 +156,14 @@ a API mais adiante.
 
 O servidor reinicia sozinho ao salvar um arquivo. Para parar: `Ctrl+C`.
 
+Documentação interativa (Swagger): http://localhost:3333/docs
+
+Rotas disponíveis:
+
+- `POST /auth/cadastro` — cria a conta (nome, email, senha, aceiteTermos)
+- `POST /auth/login` — devolve o token de acesso
+- `GET /auth/me` — dados do usuário logado (exige o token)
+
 ## Comandos do dia a dia
 
 - `git pull` — baixa as alterações do grupo (rode antes de começar)
@@ -144,13 +175,18 @@ O servidor reinicia sozinho ao salvar um arquivo. Para parar: `Ctrl+C`.
 - `docker compose up -d` — liga o banco
 - `docker compose stop` — desliga o banco (mantém os dados)
 - `docker compose down -v` — APAGA o banco inteiro
+- `pnpm db:migrate` — aplica as migrations pendentes (rode após um pull)
+- `pnpm db:seed` — carrega o calendário vacinal
+- `pnpm db:studio` — abre o banco no navegador
 
-## COmandos de checagem
+## Antes de cada commit
 
-- pnpm check:fix
-- pnpm --filter @minha-vacina/api typecheck
-- pnpm check
-- git status
+```powershell
+pnpm check:fix
+pnpm --filter @minha-vacina/api typecheck
+pnpm check
+git status
+```
 
 ## Padrão de commits
 
@@ -173,6 +209,9 @@ O servidor reinicia sozinho ao salvar um arquivo. Para parar: `Ctrl+C`.
 - **"password authentication failed":** a senha do `.env` mudou depois de o banco
   ser criado. Rode `docker compose down -v` e `docker compose up -d`
   (isso apaga os dados locais).
+- **"Variáveis de ambiente inválidas" ao rodar a API:** falta alguma variável no
+  `.env` (compare com o `.env.example`).
+- **"relation ... does not exist":** as tabelas não foram criadas. Rode `pnpm db:migrate`.
 - **Todos os arquivos aparecem como modificados:** confira o passo 2
   (`core.autocrlf false`).
 
