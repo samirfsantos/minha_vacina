@@ -9,7 +9,11 @@
   "scripts": {
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "dev:api": "pnpm --filter @minha-vacina/api dev"
+    "dev:api": "pnpm --filter @minha-vacina/api run dev",
+    "db:generate": "pnpm --filter @minha-vacina/api run db:generate",
+    "db:migrate": "pnpm --filter @minha-vacina/api run db:migrate",
+    "db:studio": "pnpm --filter @minha-vacina/api run db:studio",
+    "db:seed": "pnpm --filter @minha-vacina/api run db:seed"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"

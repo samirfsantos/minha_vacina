@@ -1,4 +1,15 @@
-import { bigint, char, index, jsonb, pgTable, timestamp, uuid, varchar } from 'drizzle-orm/pg-core'
+import { sql } from 'drizzle-orm'
+import {
+  bigint,
+  char,
+  check,
+  index,
+  jsonb,
+  pgTable,
+  timestamp,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core'
 
 export const auditoria = pgTable(
   'auditoria',
@@ -13,5 +24,8 @@ export const auditoria = pgTable(
     dadosNovos: jsonb('dados_novos'),
     criadoEm: timestamp('criado_em', { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index('auditoria_registro_idx').on(t.tabela, t.registroId)],
+  (t) => [
+    index('auditoria_registro_idx').on(t.tabela, t.registroId),
+    check('auditoria_operacao_ck', sql`operacao IN ('I', 'U', 'D')`),
+  ],
 )
