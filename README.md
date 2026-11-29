@@ -11,7 +11,8 @@ Projeto Integrador — Sistemas de Informação — Unifacisa 2026.2
 - Formatação e lint: Biome
 - Monorepo: pnpm workspaces
 
-Estado atual: banco com o calendário vacinal carregado e API com cadastro e login.
+Estado atual: API com cadastro, login, crianças, caderneta com status das doses
+e registro de aplicação.
 O app ainda não foi criado.
 
 ## Estrutura
@@ -163,6 +164,12 @@ Rotas disponíveis:
 - `POST /auth/cadastro` — cria a conta (nome, email, senha, aceiteTermos)
 - `POST /auth/login` — devolve o token de acesso
 - `GET /auth/me` — dados do usuário logado (exige o token)
+- `POST /criancas` — cadastra uma criança (exige o token)
+- `GET /criancas` — lista as crianças do usuário
+- `GET /criancas/:id` — detalha uma criança, com a idade
+- `GET /criancas/:id/caderneta` — doses, datas e status (Prevista, Pendente,
+  Atrasada, Perdida, Aplicada)
+- `POST /criancas/:id/aplicacoes` — registra a aplicação de uma dose
 
 ## Comandos do dia a dia
 
@@ -172,6 +179,7 @@ Rotas disponíveis:
 - `pnpm check:fix` — corrige a formatação automaticamente
 - `pnpm dev:api` — roda a API em modo de desenvolvimento
 - `pnpm --filter @minha-vacina/api typecheck` — verifica os tipos da API
+- `pnpm test` — roda os testes automatizados
 - `docker compose up -d` — liga o banco
 - `docker compose stop` — desliga o banco (mantém os dados)
 - `docker compose down -v` — APAGA o banco inteiro

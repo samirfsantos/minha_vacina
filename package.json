@@ -13,7 +13,8 @@
     "db:generate": "pnpm --filter @minha-vacina/api run db:generate",
     "db:migrate": "pnpm --filter @minha-vacina/api run db:migrate",
     "db:studio": "pnpm --filter @minha-vacina/api run db:studio",
-    "db:seed": "pnpm --filter @minha-vacina/api run db:seed"
+    "db:seed": "pnpm --filter @minha-vacina/api run db:seed",
+    "test": "pnpm --filter @minha-vacina/api run test"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15"

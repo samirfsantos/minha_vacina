@@ -10,7 +10,7 @@ export class ErroDeNegocio extends Error {
   }
 }
 
-// Mensagens amigáveis para violações de UNIQUE conhecidas (código 23505)
+// Mensagens amigáveis para violações conhecidas
 const mensagensDeDuplicidade: Record<string, string> = {
   usuarios_email_unique: 'E-mail já cadastrado',
   aplicacoes_crianca_dose_uk: 'Esta dose já foi registrada para a criança',

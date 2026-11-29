@@ -10,7 +10,10 @@ import {
 } from 'fastify-type-provider-zod'
 import { env } from './env'
 import { tratarErro } from './erros'
+import { aplicacoesRotas } from './modules/aplicacoes/aplicacoes.rotas'
 import { authRotas } from './modules/auth/auth.rotas'
+import { cadernetaRotas } from './modules/caderneta/caderneta.rotas'
+import { criancasRotas } from './modules/criancas/criancas.rotas'
 
 export function criarApp() {
   const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
@@ -42,6 +45,9 @@ export function criarApp() {
   app.get('/health', async () => ({ status: 'ok' }))
 
   app.register(authRotas, { prefix: '/auth' })
+  app.register(criancasRotas, { prefix: '/criancas' })
+  app.register(cadernetaRotas, { prefix: '/criancas' })
+  app.register(aplicacoesRotas, { prefix: '/criancas' })
 
   return app
 }
