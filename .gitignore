@@ -26,3 +26,6 @@ Thumbs.db
 !.vscode/extensions.json
 !.vscode/settings.json
 *.log
+
+# arquivos baixados pelo app do Claude (não fazem parte do projeto)
+Claude outputs/

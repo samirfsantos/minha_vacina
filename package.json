@@ -10,6 +10,7 @@
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "dev:api": "pnpm --filter @minha-vacina/api run dev",
+    "dev:mobile": "pnpm --filter @minha-vacina/mobile run start",
     "db:generate": "pnpm --filter @minha-vacina/api run db:generate",
     "db:migrate": "pnpm --filter @minha-vacina/api run db:migrate",
     "db:studio": "pnpm --filter @minha-vacina/api run db:studio",
