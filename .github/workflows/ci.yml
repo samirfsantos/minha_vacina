@@ -1,0 +1,40 @@
+# Pipeline de integração contínua: roda a cada push e a cada pull request
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  verificar:
+    name: Formatação, tipos e testes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar o pnpm (versão do campo packageManager)
+        uses: pnpm/action-setup@v4
+
+      - name: Instalar o Node (versão do arquivo .node-version)
+        uses: actions/setup-node@v5
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Instalar dependências (exatamente as do pnpm-lock.yaml)
+        run: pnpm install --frozen-lockfile
+
+      - name: Formatação e lint (Biome)
+        run: pnpm check
+
+      - name: Tipos da API
+        run: pnpm --filter @minha-vacina/api typecheck
+
+      - name: Tipos do app
+        run: pnpm --filter @minha-vacina/mobile typecheck
+
+      - name: Testes automatizados
+        run: pnpm test
