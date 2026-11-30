@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native'
 import { api, mensagemDeErro } from '../../src/api'
 import { useAuth } from '../../src/auth'
 import { mascaraData, paraDataIso } from '../../src/formatos'
-import { Botao, Campo, cores, estilos, MensagemErro, Tela } from '../../src/ui'
+import { Botao, Campo, estilos, MensagemErro, Tela } from '../../src/ui'
 
 type Sexo = 'M' | 'F'
 

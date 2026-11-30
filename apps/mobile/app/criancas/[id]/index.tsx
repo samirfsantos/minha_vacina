@@ -150,7 +150,11 @@ export default function TelaCaderneta() {
         )
       })}
 
-      <Botao titulo="Testar lembrete em 10 segundos" variante="secundario" onPress={lembreteDeTeste} />
+      <Botao
+        titulo="Testar lembrete em 10 segundos"
+        variante="secundario"
+        onPress={lembreteDeTeste}
+      />
 
       <Text style={[estilos.subtitulo, { fontSize: 13 }]}>
         Calendário {calendario.versao}. Fonte: {calendario.fonte}
