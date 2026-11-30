@@ -289,7 +289,7 @@ Na primeira vez, autorize o Firewall do Windows em redes privadas.
 
   Cadastra um usuário e uma criança, mostra a caderneta, registra uma dose e
   confere os erros esperados (409 e 401).
-- **Lembretes:** na caderneta de uma criança, toque em "Testar lembrete (10 s)"
+- **Lembretes:** na caderneta de uma criança, toque em "Testar lembrete em 10 segundos"
   e aguarde a notificação no celular.
 - **Automático no GitHub:** a cada push, o pipeline de CI (aba **Actions** do
   repositório) roda o Biome, a verificação de tipos e os testes.
@@ -339,8 +339,14 @@ Regras do projeto:
 - o banco só muda por migration: altere o schema em `src/db/schema/`, rode
   `pnpm db:generate`, **confira o SQL gerado** e rode `pnpm db:migrate`.
 
-Mais detalhes (modelo de dados e decisões técnicas) em
-[docs/arquitetura.md](docs/arquitetura.md).
+## Documentação
+
+- [docs/arquitetura.md](docs/arquitetura.md) — modelo de dados, arquitetura do app,
+  qualidade (testes e CI) e decisões técnicas.
+- [docs/desenvolvimento.md](docs/desenvolvimento.md) — o projeto do início ao fim:
+  linha do tempo, rastreabilidade dos requisitos, limitações e próximos passos.
+- [docs/roteiro-apresentacao.md](docs/roteiro-apresentacao.md) — roteiro da
+  demonstração e perguntas prováveis.
 
 ## Antes de cada commit
 
