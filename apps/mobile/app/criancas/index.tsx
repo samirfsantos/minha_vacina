@@ -1,6 +1,6 @@
 import { Redirect, Stack, useFocusEffect, useRouter } from 'expo-router'
 import { useCallback, useState } from 'react'
-import { Pressable, Text, View } from 'react-native'
+import { Pressable, Text } from 'react-native'
 import { api, mensagemDeErro } from '../../src/api'
 import { useAuth } from '../../src/auth'
 import { formatarData, formatarIdade } from '../../src/formatos'
@@ -53,14 +53,20 @@ export default function ListaCriancas() {
       ) : null}
 
       {criancas?.map((crianca) => (
-        <View key={crianca.id} style={estilos.cartao}>
+        <Pressable
+          key={crianca.id}
+          accessibilityRole="button"
+          onPress={() => router.push({ pathname: '/criancas/[id]', params: { id: crianca.id } })}
+          style={({ pressed }) => [estilos.cartao, pressed && { opacity: 0.7 }]}
+        >
           <Text style={{ fontSize: 19, fontWeight: '700', color: cores.texto }}>
             {crianca.nome}
           </Text>
           <Text style={estilos.subtitulo}>
             {formatarIdade(crianca.idade)} · nasceu em {formatarData(crianca.dataNascimento)}
           </Text>
-        </View>
+          <Text style={{ color: cores.primaria, fontWeight: '600' }}>Ver caderneta ›</Text>
+        </Pressable>
       ))}
 
       <Botao titulo="Cadastrar criança" onPress={() => router.push('/criancas/nova')} />
