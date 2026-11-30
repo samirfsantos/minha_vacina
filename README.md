@@ -11,8 +11,8 @@ Projeto Integrador — Sistemas de Informação — Unifacisa 2026.2
 - Formatação e lint: Biome
 - Monorepo: pnpm workspaces
 
-Estado atual: API do MVP pronta. O app já tem login, cadastro e lista de crianças;
-a caderneta e os lembretes no app estão em desenvolvimento.
+Estado atual: MVP completo — API e app com login, crianças, caderneta com status
+das doses, registro de vacinação e lembretes no celular.
 
 ## Como o sistema funciona
 
@@ -73,19 +73,20 @@ Pronto:
 - registro de aplicação de dose (lote, local, profissional etc.);
 - testes automatizados da regra de status;
 - app: login, cadastro (com aceite dos termos), sessão salva com segurança no
-  celular, lista e cadastro de crianças.
+  celular, lista e cadastro de crianças;
+- app: caderneta com cores por status, registro de vacinação e lembretes locais
+  (7 dias antes e no dia da data recomendada), que funcionam sem internet;
+- pipeline de CI no GitHub Actions (formatação, tipos e testes a cada push).
 
 Trabalho futuro (boas tarefas para contribuir):
 
-- app: caderneta, registro de dose e lembretes de vacina (em andamento);
 - recuperação de senha e refresh token;
 - compartilhamento da criança com outros responsáveis;
 - agendamento de doses;
 - edição e exclusão de uma aplicação registrada por engano;
 - PDF da caderneta;
 - registro de auditoria das alterações;
-- testes de integração das rotas;
-- pipeline de CI no GitHub Actions.
+- testes de integração das rotas.
 
 ## Estrutura
 
@@ -288,6 +289,10 @@ Na primeira vez, autorize o Firewall do Windows em redes privadas.
 
   Cadastra um usuário e uma criança, mostra a caderneta, registra uma dose e
   confere os erros esperados (409 e 401).
+- **Lembretes:** na caderneta de uma criança, toque em "Testar lembrete (10 s)"
+  e aguarde a notificação no celular.
+- **Automático no GitHub:** a cada push, o pipeline de CI (aba **Actions** do
+  repositório) roda o Biome, a verificação de tipos e os testes.
 - **Manual:** pelo Swagger em http://localhost:3333/docs (faça login, clique em
   **Authorize** e cole o token).
 
