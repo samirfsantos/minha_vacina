@@ -347,6 +347,7 @@ Regras do projeto:
   linha do tempo, rastreabilidade dos requisitos, limitações e próximos passos.
 - [docs/roteiro-apresentacao.md](docs/roteiro-apresentacao.md) — roteiro da
   demonstração e perguntas prováveis.
+- [site/index.html](site/index.html) — página de apresentação do projeto, publicada na Vercel.
 
 ## Antes de cada commit
 

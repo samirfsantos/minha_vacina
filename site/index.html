@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Vacina — caderneta de vacinação infantil no celular</title>
+<meta name="description" content="Aplicativo para acompanhar a caderneta de vacinação infantil, com situação de cada dose e lembretes no celular. Projeto Integrador — Sistemas de Informação — Unifacisa.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --roxo:#807DFE; --azul:#1355F4; --marinho:#012967;
+    --texto:#14203F; --suave:#4A5574; --fundo:#F5F6FF; --branco:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Albert Sans",system-ui,sans-serif;font-weight:500;color:var(--texto);background:var(--branco);line-height:1.6;font-size:18px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:72px 0}
+  h2{font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--marinho);line-height:1.15;margin-bottom:20px}
+  h2 span{display:inline-block;background:var(--azul);color:var(--branco);padding:4px 20px;border-radius:999px}
+  p+p{margin-top:14px}
+  .lead{font-size:20px;color:var(--suave);max-width:720px}
+
+  /* abertura */
+  .hero{background:var(--roxo);color:var(--branco);padding:56px 0 64px;border-radius:0 0 56px 56px}
+  .hero .wrap{display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+  .hero img.icone{width:150px;height:150px;border-radius:32px}
+  .hero h1{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1}
+  .hero .sub{font-size:22px;margin-top:10px;opacity:.95}
+  .hero .meta{font-size:16px;margin-top:6px;opacity:.85}
+  .botoes{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:17px}
+  .btn.cheio{background:var(--marinho);color:var(--branco)}
+  .btn.vazado{border:2px solid var(--branco);color:var(--branco)}
+  .btn:hover{filter:brightness(1.1)}
+
+  /* números */
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:32px 0}
+  .num{background:var(--fundo);border-radius:20px;padding:22px;text-align:center}
+  .num b{display:block;font-size:52px;font-weight:800;color:var(--azul);line-height:1}
+  .num small{font-size:17px;color:var(--marinho);font-weight:700}
+  .figura{border-radius:20px;overflow:hidden;background:var(--fundo)}
+  figcaption{font-size:15px;color:var(--suave);margin-top:8px}
+
+  /* solução */
+  .solucao{background:var(--fundo)}
+  .telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:36px;align-items:start}
+  .tela{text-align:center}
+  .celular{border:10px solid var(--texto);border-radius:34px;overflow:hidden;max-width:280px;margin:0 auto;background:#000}
+  .tela h3{font-size:19px;color:var(--marinho);margin-top:14px}
+  .tela p{font-size:16px;color:var(--suave)}
+  .notif{border-radius:20px;overflow:hidden;max-width:340px;margin:0 auto}
+  .status{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+  .chip{padding:8px 16px;border-radius:999px;font-weight:700;font-size:16px}
+
+  /* desenvolvimento */
+  .grade{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+  @media (max-width:700px){.grade{grid-template-columns:1fr}}
+
+  /* resultados */
+  .resultados{background:var(--marinho);color:var(--branco)}
+  .resultados h2{color:var(--branco)}
+  .resultados .num{background:rgba(255,255,255,.08)}
+  .resultados .num b{color:var(--roxo)}
+  .resultados .num small{color:var(--branco)}
+  .resultados ul{margin:8px 0 0 22px}
+  .resultados li{margin-top:6px}
+  .aviso{margin-top:28px;font-size:15px;opacity:.8}
+
+  /* créditos */
+  footer{padding:56px 0 40px;background:var(--azul);color:var(--branco)}
+  .creditos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+  footer h3{font-size:15px;text-transform:uppercase;letter-spacing:1px;opacity:.85;margin-bottom:8px}
+  footer li{list-style:none;font-weight:700;font-size:18px}
+  .logos{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:40px}
+  .logos .unifacisa{background:var(--branco);border-radius:14px;padding:12px 18px;height:72px}
+  .logos .unifacisa img{height:48px}
+  .logos .desafio{background:var(--marinho);border-radius:14px;padding:8px 14px;height:72px;display:flex;align-items:center}
+  .logos .desafio img{height:56px}
+  .rodape{margin-top:28px;font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="icone" src="img/icone.png" alt="Logo do Minha Vacina: seringa e escudo com cruz">
+    <div>
+      <h1>Minha Vacina</h1>
+      <p class="sub">Caderneta de vacinação infantil no celular</p>
+      <p class="meta">Projeto Integrador · Sistemas de Informação · Unifacisa · 2026</p>
+      <div class="botoes">
+        <a class="btn cheio" href="https://github.com/samirfsantos/minha_vacina">Ver no GitHub</a>
+        <a class="btn vazado" href="#solucao">Como funciona</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="desafio">
+    <div class="wrap">
+      <h2><span>Desafio</span></h2>
+      <p class="lead">O calendário vacinal infantil reúne dezenas de doses, cada uma com idade mínima, idade recomendada e, em alguns casos, prazo máximo. Na correria do dia a dia, é fácil esquecer, e doses acabam atrasadas ou perdidas.</p>
+      <p class="lead"><strong>Objetivo:</strong> centralizar a caderneta da criança, mostrar o que está em dia, pendente ou atrasado e lembrar os responsáveis das próximas vacinas.</p>
+      <div class="numeros">
+        <div class="num"><b>13</b><small>vacinas</small></div>
+        <div class="num"><b>25</b><small>doses</small></div>
+        <div class="num"><b>10</b><small>idades diferentes</small></div>
+        <div class="num"><b>0–4</b><small>anos de acompanhamento</small></div>
+      </div>
+      <figure style="max-width:860px">
+        <div class="figura"><img src="img/d1.png" alt="Linha do tempo com 25 doses distribuídas entre o nascimento e os 4 anos" loading="lazy"></div>
+        <figcaption>Calendário infantil simplificado usado no protótipo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="solucao" class="solucao">
+    <div class="wrap">
+      <h2><span>Solução</span></h2>
+      <p class="lead">O responsável cadastra a criança, acompanha a caderneta com a situação de cada dose, registra as vacinas aplicadas e recebe lembretes sete dias antes e no dia de cada dose, mesmo sem internet.</p>
+      <div class="telas">
+        <div class="tela">
+          <div class="celular"><img src="img/caderneta.jpg" alt="Tela da caderneta com resumo por situação e lista de doses" loading="lazy"></div>
+          <h3>Caderneta</h3>
+          <p>Resumo e situação de cada dose</p>
+        </div>
+        <div class="tela">
+          <div class="celular"><img src="img/registro.jpg" alt="Tela de registro de vacina com data, lote, local e profissional" loading="lazy"></div>
+          <h3>Registro</h3>
+          <p>Data, lote, local e profissional</p>
+        </div>
+        <div class="tela">
+          <div class="notif"><img src="img/notificacao.jpg" alt="Notificação do Minha Vacina no celular" loading="lazy"></div>
+          <h3>Lembrete</h3>
+          <p>Agendado no próprio celular</p>
+        </div>
+      </div>
+      <div class="status" aria-label="Situações possíveis de uma dose">
+        <span class="chip" style="background:#ECEEED;color:#555">Prevista · ainda não chegou a idade</span>
+        <span class="chip" style="background:#E5EEFC;color:#0A58CA">Pode tomar · no prazo</span>
+        <span class="chip" style="background:#FDEFD9;color:#9A4A00">Atrasada · ainda dá tempo</span>
+        <span class="chip" style="background:#FBE4E2;color:#B3261E">Perdida · fora do prazo</span>
+        <span class="chip" style="background:#E3F4EC;color:#0B6E4F">Aplicada · registrada</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="desenvolvimento">
+    <div class="wrap">
+      <h2><span>Desenvolvimento</span></h2>
+      <p class="lead">A solução tem três partes: um aplicativo móvel em Expo, uma API em Fastify, que concentra as regras de negócio, e um banco de dados PostgreSQL. A situação de cada dose é calculada a cada consulta, a partir da idade da criança e das regras de um calendário versionado.</p>
+      <p class="lead">A interface, prevista inicialmente como site, virou aplicativo: assim, os lembretes ficam agendados no celular e funcionam sem internet.</p>
+      <div class="grade">
+        <div class="figura"><img src="img/v1.png" alt="Arquitetura: aplicativo, API e banco de dados" loading="lazy"></div>
+        <div class="figura"><img src="img/v2.png" alt="Etapas: requisitos, modelagem, ambiente, API, aplicativo e qualidade" loading="lazy"></div>
+        <div class="figura"><img src="img/v3.png" alt="Modelo de dados simplificado" loading="lazy"></div>
+        <div class="figura"><img src="img/v4.png" alt="Integração contínua: envio, instalação, lint, tipos, testes e aprovação" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="resultados">
+    <div class="wrap">
+      <h2>Resultados</h2>
+      <div class="numeros">
+        <div class="num"><b>5/5</b><small>objetivos atendidos</small></div>
+        <div class="num"><b>12</b><small>testes automatizados</small></div>
+        <div class="num"><b>CI</b><small>verificação a cada envio</small></div>
+      </div>
+      <p><strong>Próximos passos:</strong></p>
+      <ul>
+        <li>validar o calendário com a fonte oficial do Ministério da Saúde;</li>
+        <li>avaliar a usabilidade com pais e responsáveis;</li>
+        <li>compartilhar a caderneta entre responsáveis.</li>
+      </ul>
+      <p class="aviso">Projeto acadêmico. O calendário usado é uma versão simplificada e não substitui a orientação de profissionais de saúde.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="creditos">
+      <div>
+        <h3>Professor orientador</h3>
+        <ul><li>Genilson Medeiros Martins</li></ul>
+      </div>
+      <div>
+        <h3>Alunos</h3>
+        <ul>
+          <li>Adnan Medeiros Bezerra</li>
+          <li>Cristian Vieira Silva Lins</li>
+          <li>Pedro Lucas da Silva</li>
+          <li>Samir Freitas dos Santos</li>
+          <li>Victor David Inocêncio dos Santos</li>
+        </ul>
+      </div>
+    </div>
+    <div class="logos">
+      <div class="unifacisa"><img src="img/unifacisa.png" alt="Unifacisa Centro Universitário"></div>
+      <div class="desafio"><img src="img/desafio-unifacisa.png" alt="Desafio Unifacisa"></div>
+    </div>
+    <p class="rodape">Projeto Integrador · Curso de Sistemas de Informação · Centro Universitário Unifacisa · Campina Grande – PB · 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
